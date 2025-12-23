@@ -1,0 +1,86 @@
+<html>
+	<head>
+		<title>Penjualan Toko Online</title>
+	</head>
+
+	<body>
+		<script>
+			let datatransaksi = [];
+			let total_transaksi = 0;
+			let total_diskon = 0;
+			let total_pembayaranterakhir = 0;
+
+			for (let i = 1; i <= 2; i++) {
+				console.log(`=== Transaksi ke-${i} ===`);
+
+				let jenisbaju = prompt("Jenis Baju:");
+				let hargasatuan = parseFloat(prompt("Harga Satuan:"));
+				let jumlahbaju = parseInt(prompt("Jumlah Baju:"));
+				let sesibeli = prompt("Sesi pembelian (pagi/siang/malam):");
+
+				let total = hargasatuan * jumlahbaju;
+				let totaldiskon = 0;
+
+				if (sesibeli === "pagi") {
+					if (jumlahbaju >= 11 && jumlahbaju <= 20) {
+						let diskonsatu = 10 * hargasatuan * 0.05;
+						let sisabaju = jumlahbaju - 10;
+						let diskondua = sisabaju * hargasatuan * 0.10;
+						totaldiskon = diskonsatu + diskondua;
+					} else if (jumlahbaju > 20) {
+						let diskonsatu = 10 * hargasatuan * 0.05;
+						let diskondua = 10 * hargasatuan * 0.12;
+						let sisabaju = jumlahbaju - 20;
+						let diskontiga = sisabaju * hargasatuan * 0.22;
+						totaldiskon = diskonsatu + diskondua + diskontiga;
+					}
+				}
+
+				else if (sesibeli === "malam") {
+					if (jumlahbaju <= 10) {
+						totaldiskon = jumlahbaju * hargasatuan * 0.05;
+					} else if (jumlahbaju >= 11 && jumlahbaju <= 20) {
+						let diskonsatu = 10 * hargasatuan * 0.10;
+						let sisabaju = jumlahbaju - 10;
+						let diskondua = sisabaju * hargasatuan * 0.18;
+						totaldiskon = diskonsatu + diskondua;
+					} else if (jumlahbaju > 20) {
+						let diskonsatu = 10 * hargasatuan * 0.20;
+						let diskondua = 10 * hargasatuan * 0.28;
+						let sisabaju = jumlahbaju - 20;
+						let diskontiga = sisabaju * hargasatuan * 0.27;
+						totaldiskon = diskonsatu + diskondua + diskontiga;
+					}
+				}
+
+				let totalharga = total - totaldiskon;
+
+				console.log(`Jenis baju: ${jenisbaju}`);
+				console.log(`Harga satuan: ${hargasatuan}`);
+				console.log(`Jumlah baju: ${jumlahbaju}`);
+				console.log(`Sesi pembelian: ${sesibeli}`);
+				console.log(`Total harga: ${total}`);
+				console.log(`Diskon: ${totaldiskon}`);
+				console.log(`Total bayar: ${totalharga}`);
+
+				datatransaksi.push({
+					total_transaksi: total,
+					total_pembayaranterakhir: totalharga,
+					total_diskon: totaldiskon
+				});
+
+				total_transaksi += total;
+				total_diskon += totaldiskon;
+				total_pembayaranterakhir += totalharga;
+			}
+
+			let rataRata = total_pembayaranterakhir / datatransaksi.length;
+
+			console.log("=== Rekap Akhir Penjualan ===");
+			console.log(`Total transaksi: ${datatransaksi.length}`);
+			console.log(`Total diskon: ${total_diskon}`);
+			console.log(`Total pendapatan: ${total_pembayaranterakhir}`);
+			console.log(`Rata-rata pembayaran: ${rataRata}`);
+		</script>
+	</body>
+</html>
